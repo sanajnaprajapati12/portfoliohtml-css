@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sanjana Portfolio</title>
+  <!-- Font Awesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body style="margin:0; padding:0; background-color:rgb(3,3,41); color:white; font-family:sans-serif;">
+
+  <!-- Navbar -->
+  <nav style="display:flex; justify-content:space-between; align-items:center; height:50px; background-color:blue; padding:0 20px;">
+    <div style="font-weight:bold; font-size:1.2rem;">Sanjana's Portfolio</div>
+    <ul style="display:flex; justify-content:center; margin:0; padding:0;">
+      <li style="list-style:none; margin:0 15px;"><a href="#" style="text-decoration:none; color:white;">Home</a></li>
+      <li style="list-style:none; margin:0 15px;"><a href="#" style="text-decoration:none; color:white;">About</a></li>
+      <li style="list-style:none; margin:0 15px;"><a href="#" style="text-decoration:none; color:white;">Service</a></li>
+      <li style="list-style:none; margin:0 15px;"><a href="#" style="text-decoration:none; color:white;">Contact</a></li>
+    </ul>
+    <!-- Social Media Icons -->
+    <div style="font-size:1.3rem;">
+      <a href="https://instagram.com" target="_blank" style="color:white; margin:0 8px;"><i class="fab fa-instagram"></i></a>
+      <a href="https://linkedin.com" target="_blank" style="color:white; margin:0 8px;"><i class="fab fa-linkedin"></i></a>
+      <a href="https://twitter.com" target="_blank" style="color:white; margin:0 8px;"><i class="fab fa-twitter"></i></a>
+    </div>
+  </nav>
+
+
+  <!-- First Section -->
+  <main>
+    <section style="display:flex; align-items:center; justify-content:space-around; margin:130px 0; flex-wrap:wrap;">
+      <div style="font-size:1.4rem; text-align:center; width:300px;">
+        Hi my name is <span style="color:rgb(233,29,223);">Sanjana</span>
+        <div>and I'am a Passionate</div>
+        <div>Frontend Developer</div>
+        <span id="element" style="color:rgb(223,29,223);"></span>
+      </div>
+
+      <div style="width:300px; height:250px; text-align:center;">
+        <img src="progrils.png" width="250" height="200" alt="Developer Image">
+      </div>
+    </section>
+  </main>
+
+  
+  
+  
+
+  <!-- Journey Section -->
+  <div style="text-align:center; font-size:1.5rem;">
+    My <span style="color:purple;">Journey</span>
+  </div>
+
+  <!-- Education + Internship Side by Side -->
+  <section style="display:flex; justify-content:center; gap:40px; margin:20px; flex-wrap:wrap;">
+
+    <!-- Internship -->
+    <div style="border:2.5px solid rgb(25,14,130); width:500px; height:180px; font-size:0.9rem; padding:10px;">
+      <div style="color:purple; font-weight:bold;">2025 (3 Months)</div> <br>
+      <div>
+        Internship at <b>XYZ Tech Solutions</b> <br><br>
+        🚀 Worked as <b>MERN Stack Developer Intern</b> <br>
+        - Built frontend components using React <br>
+        - Integrated APIs using Node.js & Express <br>
+        - Hands-on experience with MongoDB
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div style="border:2.5px solid rgb(25,14,130); width:500px; height:180px; font-size:0.9rem; padding:10px;">
+      <div style="color:purple; font-weight:bold;">2024-2027</div> <br>
+      <div>
+        Computer Science - Sri Aurobindo Institute Of Technology Indore (M.P) <br><br>
+        🎓 Pursuing Computer Science Engineering and working to become a Full Stack Developer.
+      </div> 
+      <br>
+      <div style="color:purple;">Skills:</div> Excel, C, C++, HTML, CSS, JavaScript
+    </div>
+
+  </section>
+
+  <!-- Typed.js -->
+  <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script>
+    var typed = new Typed('#element', {
+      strings: ['Web Developer', 'Graphic Designer', 'Web Designer'],
+      typeSpeed: 50,
+    });
+  </script>
+ 
+</body>
+</html>

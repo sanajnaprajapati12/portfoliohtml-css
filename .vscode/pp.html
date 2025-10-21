@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Image Card (WhatsApp style)</title>
+  <style>
+    :root{
+      --card-w: 360px;
+      --radius: 14px;
+      --accent: #25d366;
+      --muted: #f2f2f2;
+      --text: #222;
+    }
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(180deg,#f7f7f8,#ffffff);
+      margin:0;
+      padding:24px;
+      color:var(--text);
+    }
+
+    .image-card{
+      width:var(--card-w);
+      background:#fff;
+      border-radius:20px;
+      box-shadow:0 8px 28px rgba(13,20,30,0.08);
+      overflow:hidden;
+      border:1px solid rgba(0,0,0,0.04);
+    }
+
+    /* Image container */
+    .img-wrap{
+      position:relative;
+      background:var(--muted);
+      padding:12px;
+    }
+    .img-wrap img{
+      display:block;
+      width:100%;
+      height:auto;
+      border-radius:12px;
+      object-fit:cover;
+      max-height:420px;
+      box-shadow:0 6px 20px rgba(0,0,0,0.06);
+      cursor:pointer;
+    }
+
+    /* overlay top-left (sender + time) */
+    .meta{
+      position:absolute;
+      top:18px;
+      left:18px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      background:rgba(0,0,0,0.35);
+      color:#fff;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:13px;
+      backdrop-filter: blur(4px);
+    }
+    .meta .name{ font-weight:600; }
+    .meta .time{ opacity:0.9; font-weight:500; font-size:12px; }
+
+    /* Buttons row */
+    .actions{
+      display:flex;
+      gap:8px;
+      padding:12px;
+      align-items:center;
+    }
+    .btn{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 12px;
+      border-radius:10px;
+      border:1px solid rgba(0,0,0,0.06);
+      background:transparent;
+      cursor:pointer;
+      font-size:14px;
+      user-select:none;
+    }
+    .btn.primary{
+      background:var(--accent);
+      color:white;
+      border:none;
+      box-shadow:0 6px 18px rgba(37,211,102,0.12);
+    }
+
+    .spacer{ flex:1; }
+
+    /* caption area */
+    .caption{
+      padding:0 12px 16px 12px;
+      font-size:14px;
+      color:#444;
+    }
+
+    /* fullscreen modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(0,0,0,0.7);
+      z-index:999;
+      padding:24px;
+    }
+    .modal img{
+      max-width:100%;
+      max-height:100%;
+      border-radius:12px;
+    }
+    .modal.show{ display:flex; }
+
+    /* small screens */
+    @media (max-width:420px){
+      :root{ --card-w: 92vw; }
+      .meta{ top:12px; left:12px; font-size:12px; padding:5px 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="image-card" id="card">
+    <div class="img-wrap">
+      <!-- Replace src value with your blob URL (e.g. blob:https://web.whatsapp.com/...) or local path -->
+      <img id="previewImg" src="https://images.unsplash.com/photo-1601758123927-3c3a9d1b9b7e?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Preview image">
+
+      <div class="meta">
+        <span class="name">Sanju Prajapati</span>
+        <span class="time">• Today, 2:35 PM</span>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="downloadBtn" title="Download image">⬇️ Download</button>
+      <button class="btn" id="shareBtn" title="Share image">🔗 Share</button>
+      <div class="spacer"></div>
+      <button class="btn" id="fullscreenBtn" title="View fullscreen">🖼️ View</button>
+    </div>
+
+    <div class="caption">
+      This is a quick note about the image — replace this text with any caption you want.
+    </div>
+  </div>
+
+  <!-- Fullscreen modal -->
+  <div class="modal" id="modal">
+    <img id="modalImg" src="" alt="Full image">
+  </div>
+
+  <script>
+    // Elements
+    const previewImg = document.getElementById('previewImg');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const shareBtn = document.getElementById('shareBtn');
+    const fullscreenBtn = document.getElementById('fullscreenBtn');
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+
+    // --- Replace image source easily ---
+    // If you have a blob URL (like from WhatsApp web), set it here:
+    // previewImg.src = "blob:https://web.whatsapp.com/5bfd1d75-f34c-44c3-94ae-fd5e94dd7dad";
+    // modalImg.src = previewImg.src;
+
+    // Open fullscreen modal
+    function openModal() {
+      modalImg.src = previewImg.src;
+      modal.classList.add('show');
+    }
+    fullscreenBtn.addEventListener('click', openModal);
+    previewImg.addEventListener('click', openModal);
+
+    // Close modal on click outside
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('show');
+    });
+
+    // Download image (works for blob and normal URLs if CORS allows)
+    downloadBtn.addEventListener('click', async () => {
+      try {
+        // Create an <a> and click it
+        const a = document.createElement('a');
+        a.href = previewImg.src;
+        // default filename
+        a.download = 'image.jpg';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      } catch (err) {
+        console.error('Download failed', err);
+        alert('Unable to download image directly (CORS may block it). Try right-click -> Save image as.');
+      }
+    });
+
+    // Share image using Web Share API if available (mobile)
+    shareBtn.addEventListener('click', async () => {
+      const url = previewImg.src;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Image', text: 'Check this out', url });
+        } catch (err) {
+          console.warn('Share cancelled or failed', err);
+        }
+      } else {
+        // fallback: copy link to clipboard
+        try {
+          await navigator.clipboard.writeText(url);
+          alert('Image link copied to clipboard');
+        } catch {
+          prompt('Copy this link:', url);
+        }
+      }
+    });
+
+    // OPTIONAL: load an example blob (ONLY as demonstration).
+    // This will not run here; replace below with your real blob URL if you have one:
+    // previewImg.src = 'blob:...'; modalImg.src = previewImg.src;
+  </script>
+</body>
+</html>
